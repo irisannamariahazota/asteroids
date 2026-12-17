@@ -6,37 +6,51 @@
 #include <Windows.h>
 #include <cmath>
 void StellaRuotante(int origX, int origY, int raggio, Color colore, float angolo) {
-    float dx = origX - 500.0f;
-    float dy = origY - 500.0f;
+    int ampiezzaGiro = 25;
 
-    int x = 500 + (dx * cos(angolo) - dy * sin(angolo));
-    int y = 500 + (dx * sin(angolo) + dy * cos(angolo));
+    // 1. Punto di partenza diverso basato sulla posizione della stella
+    float sfasamento = (origX + origY) * 0.05f;
+
+    // 2. Direzione diversa: alcune girano in senso orario (+1), altre antiorario (-1)
+    int direzione = (origX % 2 == 0) ? 1 : -1;
+
+    float angoloFinale = (angolo * direzione) + sfasamento;
+
+    int x = origX + (ampiezzaGiro * cos(angoloFinale));
+    int y = origY + (ampiezzaGiro * sin(angoloFinale));
 
     DrawCircle(x, y, raggio, colore);
 }
+
 void run() {
     bool menu = true;
     int livello = 0;
-//variabile per langolo di rotazione dei cerchietti piccoli del menu
+
+    // 1. La variabile parte da 0 FUORI dal while
     float angolo = 0.0f;
+
     while (true) {
         Clear();
-        angolo += 0.005f; // più è piccolo questo numero, più girano piano
 
-        // Qualche stella fissa per lo sfondo
-        
-        StellaRuotante(100, 150, 4, White, angolo);
-        StellaRuotante(850, 200, 2, White, angolo);
-        StellaRuotante(200, 750, 4, Blue, angolo);
-        StellaRuotante(400, 300, 4, White, angolo);
-        StellaRuotante(250, 756, 2, White, angolo);
-        StellaRuotante(750, 145, 4, Blue, angolo);
-        StellaRuotante(530, 150, 4, White, angolo);
-        StellaRuotante(482, 284, 2, White, angolo);
-        StellaRuotante(242, 912, 4, Blue, angolo);
-        StellaRuotante(485, 598, 4, White, angolo);
-        StellaRuotante(921, 270, 2, White, angolo);
-        StellaRuotante(284, 624, 4, Blue, angolo);
+        // 2. L'angolo aumenta DENTRO il while (così si aggiorna ad ogni frame!)
+        angolo += 0.08f;
+
+        // Stelle che girano sul posto
+        StellaRuotante(100, 150, 4, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(850, 200, 2, Yellow, angolo);
+        StellaRuotante(200, 750, 4, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(400, 300, 4, Yellow, angolo);
+        StellaRuotante(250, 756, 2, Yellow, angolo);
+        StellaRuotante(750, 145, 4, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(530, 150, 4, Yellow, angolo);
+        StellaRuotante(482, 284, 2, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(242, 912, 4, Red, angolo);
+        StellaRuotante(485, 598, 4, Yellow, angolo);
+        StellaRuotante(921, 900, 2, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(284, 624, 4, Red, angolo);
+        StellaRuotante(805, 798, 4, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(821, 600, 2, Yellow, angolo);
+        StellaRuotante(674, 824, 4, Red, angolo);
 
         if (menu == true) {
             int mx = MouseX();
