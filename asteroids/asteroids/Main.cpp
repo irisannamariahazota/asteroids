@@ -4,23 +4,39 @@
 #define IMM2D_SCALE 1
 #include "immediate2d.h"
 #include <Windows.h>
+#include <cmath>
+void StellaRuotante(int origX, int origY, int raggio, Color colore, float angolo) {
+    float dx = origX - 500.0f;
+    float dy = origY - 500.0f;
 
+    int x = 500 + (dx * cos(angolo) - dy * sin(angolo));
+    int y = 500 + (dx * sin(angolo) + dy * cos(angolo));
+
+    DrawCircle(x, y, raggio, colore);
+}
 void run() {
     bool menu = true;
     int livello = 0;
-
+//variabile per langolo di rotazione dei cerchietti piccoli del menu
+    float angolo = 0.0f;
     while (true) {
         Clear();
+        angolo += 0.005f; // più è piccolo questo numero, più girano piano
 
         // Qualche stella fissa per lo sfondo
-        DrawCircle(100, 150, 2, White);
-        DrawCircle(850, 200, 2, White);
-        DrawCircle(200, 750, 2, White);
-        DrawCircle(900, 800, 2, White);
-        DrawCircle(500, 100, 2, White);
-        DrawCircle(150, 450, 2, White);
-        DrawCircle(780, 600, 2, White);
-        DrawCircle(400, 880, 2, White);
+        
+        StellaRuotante(100, 150, 4, White, angolo);
+        StellaRuotante(850, 200, 2, White, angolo);
+        StellaRuotante(200, 750, 4, Blue, angolo);
+        StellaRuotante(400, 300, 4, White, angolo);
+        StellaRuotante(250, 756, 2, White, angolo);
+        StellaRuotante(750, 145, 4, Blue, angolo);
+        StellaRuotante(530, 150, 4, White, angolo);
+        StellaRuotante(482, 284, 2, White, angolo);
+        StellaRuotante(242, 912, 4, Blue, angolo);
+        StellaRuotante(485, 598, 4, White, angolo);
+        StellaRuotante(921, 270, 2, White, angolo);
+        StellaRuotante(284, 624, 4, Blue, angolo);
 
         if (menu == true) {
             int mx = MouseX();
@@ -33,17 +49,17 @@ void run() {
             // Pulsante 1 (Livello 1)
             DrawRectangle(325, 380, 350, 80, Green);
             DrawRectangle(330, 385, 340, 70, Black);
-            DrawString(415, 405, "LIVELLO 1", "Arial", 28, Green, true);
+            DrawString(500, 405, "LIVELLO 1", "Arial", 28, Green, true);
 
             // Pulsante 2 (Livello 2)
             DrawRectangle(325, 500, 350, 80, Yellow);
             DrawRectangle(330, 505, 340, 70, Black);
-            DrawString(415, 525, "LIVELLO 2", "Arial", 28, Yellow, true);
+            DrawString(500, 525, "LIVELLO 2", "Arial", 28, Yellow, true);
 
             // Pulsante 3 (Livello 3)
             DrawRectangle(325, 620, 350, 80, Red);
             DrawRectangle(330, 625, 340, 70, Black);
-            DrawString(415, 645, "LIVELLO 3", "Arial", 28, Red, true);
+            DrawString(500, 645, "LIVELLO 3", "Arial", 28, Red, true);
 
             // Controllo click del mouse
             if (LeftMousePressed() == true) {
@@ -77,7 +93,7 @@ void run() {
 
             if (GetKeyState(VK_ESCAPE) & 0x8000) {
                 menu = true;
-            } 
+            }
         }
 
         Wait(33);
