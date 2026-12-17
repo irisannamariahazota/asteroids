@@ -21,6 +21,14 @@ void StellaRuotante(int origX, int origY, int raggio, Color colore, float angolo
 
     DrawCircle(x, y, raggio, colore);
 }
+void titoloruotante(int origX, int origY, int dimensione, Color colore, float angolo) {
+    int spostamento = 40; // Di quanti pixel va a destra e a sinistra
+
+    // Si muove solo in orizzontale (X) usando sin(angolo)
+    int x = origX + (spostamento * sin(angolo));
+
+    DrawString(x, origY, "ASTEROIDS", "Arial", dimensione, colore, true);
+}
 
 void run() {
     bool menu = true;
@@ -55,9 +63,11 @@ void run() {
         if (menu == true) {
             int mx = MouseX();
             int my = MouseY();
+            // Titolo
+            titoloruotante(300, 160, 65, White, angolo);
 
             // Titolo
-            DrawString(300, 160, "ASTEROIDS", "Arial", 65, White, true);
+           
             DrawString(355, 245, "SELEZIONA LIVELLO", "Arial", 24, Cyan, true);
 
             // Pulsante 1 (Livello 1)
