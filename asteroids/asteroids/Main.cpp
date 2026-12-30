@@ -5,6 +5,8 @@
 #include "immediate2d.h"
 #include <Windows.h>
 #include <cmath>
+
+//funzione delle stelle che ruotano
 void StellaRuotante(int origX, int origY, int raggio, Color colore, float angolo) {
     int ampiezzaGiro = 25;
 
@@ -15,31 +17,38 @@ void StellaRuotante(int origX, int origY, int raggio, Color colore, float angolo
     int direzione = (origX % 2 == 0) ? 1 : -1;
 
     float angoloFinale = (angolo * direzione) + sfasamento;
-
     int x = origX + (ampiezzaGiro * cos(angoloFinale));
     int y = origY + (ampiezzaGiro * sin(angoloFinale));
-
     DrawCircle(x, y, raggio, colore);
 }
-void titoloruotante(int origX, int origY, int dimensione, Color colore, float angolo) {
-    int spostamento = 40; // Di quanti pixel va a destra e a sinistra
 
-    // Si muove solo in orizzontale (X) usando sin(angolo)
-    int x = origX + (spostamento * sin(angolo));
 
-    DrawString(x, origY, "ASTEROIDS", "Arial", dimensione, colore, true);
+void titolo(int origX, int origY, int dimensione, Color colore, float angolo) {
+    //movimento della scritta titolo
+
+
+
+    // Ombra del titolo
+    DrawString(origX + 5, origY + 5, "ASTEROIDS", "Arial", dimensione,MakeColor(120, 45, 0), true);
+
+    // Effetto luminoso arancione
+    DrawString(origX, origY + 2,"ASTEROIDS", "Arial", dimensione, MakeColor(255, 165, 0), true);
+
+    // Titolo principale
+    DrawString(origX, origY, "ASTEROIDS", "Arial", dimensione, colore, true);
+
 }
+
 
 void run() {
     bool menu = true;
     int livello = 0;
-
     // 1. La variabile parte da 0 FUORI dal while
     float angolo = 0.0f;
 
+
     while (true) {
         Clear();
-
         // 2. L'angolo aumenta DENTRO il while (così si aggiorna ad ogni frame!)
         angolo += 0.08f;
 
@@ -59,64 +68,79 @@ void run() {
         StellaRuotante(805, 798, 4, MakeColor(255, 165, 0), angolo);
         StellaRuotante(821, 600, 2, Yellow, angolo);
         StellaRuotante(674, 824, 4, Red, angolo);
+        // ALTRE STELLE ANIMATE
+        StellaRuotante(50, 250, 2, Yellow, angolo);
+        StellaRuotante(180, 350, 4, Red, angolo);
+        StellaRuotante(320, 80, 3, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(450, 180, 2, White, angolo);
+        StellaRuotante(600, 90, 4, Yellow, angolo);
+        StellaRuotante(720, 280, 3, Red, angolo);
+        StellaRuotante(940, 350, 2, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(80, 480, 4, Yellow, angolo);
+        StellaRuotante(170, 580, 2, Red, angolo);
+        StellaRuotante(350, 650, 3, White, angolo);
+        StellaRuotante(550, 750, 4, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(700, 500, 2, Yellow, angolo);
+        StellaRuotante(920, 680, 4, Red, angolo);
+        StellaRuotante(60, 850, 3, White, angolo);
+        StellaRuotante(200, 930, 2, Yellow, angolo);
+        StellaRuotante(380, 820, 4, Red, angolo);
+        StellaRuotante(520, 950, 2, MakeColor(255, 165, 0), angolo);
+        StellaRuotante(760, 920, 3, White, angolo);
+        StellaRuotante(950, 850, 4, Yellow, angolo);
+        DrawCircle(130, 230, 3, Yellow);
+        DrawCircle(350, 220, 3, White);
+        DrawCircle(570, 190, 3, MakeColor(255, 165, 0));
+        DrawCircle(820, 260, 3, White);
+        DrawCircle(950, 550, 3, Yellow);
+        DrawCircle(150, 720, 3, MakeColor(255, 165, 0));
+        DrawCircle(480, 700, 3, Yellow);
+        DrawCircle(720, 620, 3, White);
+        // Stelle più grandi
+        DrawCircle(280, 100, 4, MakeColor(255, 165, 0));
+        DrawCircle(740, 350, 4, Yellow);
+        DrawCircle(550, 500, 4, White);
+        DrawCircle(100, 900, 4, Red);
+
 
         if (menu == true) {
             int mx = MouseX();
             int my = MouseY();
             // Titolo
-            titoloruotante(300, 160, 65, White, angolo);
+            titolo(500, 100, 85, White, angolo);
 
             // Titolo
-           
-            DrawString(355, 245, "SELEZIONA LIVELLO", "Arial", 24, Cyan, true);
+
+            DrawString(500, 220,"SELEZIONA LIVELLO", "Arial", 24, Red, true);
 
             // Pulsante 1 (Livello 1)
-            DrawRectangle(325, 380, 350, 80, Green);
-            DrawRectangle(330, 385, 340, 70, Black);
-            DrawString(500, 405, "LIVELLO 1", "Arial", 28, Green, true);
+            DrawRectangle(220, 375, 560, 90, MakeColor(100, 65, 0));
+            DrawRectangle(225, 380, 550, 80, Yellow);
+            DrawRectangle(232, 387, 536, 66, Black);
+            DrawLine(250, 390, 750, 390, 2, Red);
+            DrawString(500, 402, "LIVELLO 1", "Arial", 30, Yellow, true);
 
             // Pulsante 2 (Livello 2)
-            DrawRectangle(325, 500, 350, 80, Yellow);
-            DrawRectangle(330, 505, 340, 70, Black);
-            DrawString(500, 525, "LIVELLO 2", "Arial", 28, Yellow, true);
+            DrawRectangle(220, 495, 560, 90, MakeColor(100, 0, 0));
+            DrawRectangle(225, 500, 550, 80, Yellow);
+            DrawRectangle(232, 507, 536, 66, Black);
+            DrawLine(250, 510, 750, 510, 2, Red);
+            DrawString(500, 522, "LIVELLO 1", "Arial", 30, Red, true);
 
             // Pulsante 3 (Livello 3)
-            DrawRectangle(325, 620, 350, 80, Red);
-            DrawRectangle(330, 625, 340, 70, Black);
-            DrawString(500, 645, "LIVELLO 3", "Arial", 28, Red, true);
+            DrawRectangle(220, 615, 560, 90, MakeColor(100, 65, 0));
+            DrawRectangle(225, 620, 550, 80, Yellow);
+            DrawRectangle(232, 627, 536, 66, Black);
+            DrawLine(250, 630, 750, 630, 2, Red);
+            DrawString(500, 642, "LIVELLO 3", "Arial", 30, Yellow, true);
 
-            // Controllo click del mouse
-            if (LeftMousePressed() == true) {
-                if (mx > 325 && mx < 675 && my > 380 && my < 460) {
-                    livello = 1;
-                    menu = false;
-                }
-                if (mx > 325 && mx < 675 && my > 500 && my < 580) {
-                    livello = 2;
-                    menu = false;
-                }
-                if (mx > 325 && mx < 675 && my > 620 && my < 700) {
-                    livello = 3;
-                    menu = false;
-                }
-            }
-        }
-        else {
-            // Schermata dopo aver scelto il livello
-            if (livello == 1) {
-                DrawString(330, 480, "HAI SCELTO LIVELLO 1", "Arial", 30, Green, true);
-            }
-            if (livello == 2) {
-                DrawString(330, 480, "HAI SCELTO LIVELLO 2", "Arial", 30, Yellow, true);
-            }
-            if (livello == 3) {
-                DrawString(330, 480, "HAI SCELTO LIVELLO 3", "Arial", 30, Red, true);
-            }
+            // se clicco col tasto sinistro, tra 220 e 780 in orizzontale
+            if (LeftMousePressed() && MouseX() > 220 && MouseX() < 780) {
 
-            DrawString(340, 540, "Premi ESC per tornare al menu", "Arial", 20, White, true);
-
-            if (GetKeyState(VK_ESCAPE) & 0x8000) {
-                menu = true;
+                // l'altezza del mouse dice quale pulsante ho cliccato
+                if (MouseY() > 375 && MouseY() < 465) { livello = 1; menu = false; }
+                if (MouseY() > 495 && MouseY() < 585) { livello = 2; menu = false; }
+                if (MouseY() > 615 && MouseY() < 705) { livello = 3; menu = false; }
             }
         }
 
