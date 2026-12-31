@@ -146,7 +146,68 @@ void schermataNavicelle(bool click, float angolo) {
 	DrawString(500, 807, "TORNA AL MENU",
 		"Arial", 25, White, true);
 }
+//-----------------------------------MODALITA 1------------------------------------
+//1)carico delle immagini degli asteoridi
+Image imgAsteroidi[9];
+const char* nomiAsteroidi[9] = {
+	"1asteroide.png",
+	"2asteroide.png",
+	"3asteroide.png",
+	"4asteroide.png",
+	"5asteroide.png",
+	"6asteroide.png",
+	"7asteroide.png",
+	"8asteroide.png",
+	"9asteroide.png"
+};
+//funzione per caricare le immagini degli asteoridi
+void caricaAsteroidi() {
+	for (int i = 0;i < 9;i++) {
+		imgAsteroidi[i] = LoadImage(nomiAsteroidi[i]);
+	}
+}
 
+//struttura che contiene tutte le infromazioni di un asteroide
+struct Asteroide {
+	float x, y;
+	float velocitaX, velocitaY; //velocita orizzontale e verticale
+	int immagine; //indice dell immagine da usare
+	int grandezza; // 3 = grande , 2= medio , 1=piccolo per gli asteroidi in totale sono 9 immagini
+	bool attivo; // indica de lasteroide e ancora presente o se e stato eliminato
+};
+//numero massimo di asteroidi presenti contemporaneamente mentre si sta giocando
+const int NUM_ASTEROIDI = 30;
+
+// array che contiene tutti gli asteroidi della partita
+Asteroide asteroidi[NUM_ASTEROIDI];
+
+// Controlla se la partita è già stata iniziata
+bool partitaInizializzata = false;
+//funzione che inizializza gli asteroidi/che crea gli asteroidi 
+void inizializzaAsteroidi() {
+	int numeroAsteroidi = 0;
+	numeroAsteroidi = 5;
+
+	for (int i = 0; i < numeroAsteroidi; i++) {
+
+		// Scelgo una posizione casuale
+		asteroidi[i].x = RandomInt(0, IMM2D_WIDTH - 90);
+		asteroidi[i].y = RandomInt(0, 200);
+
+		// Assegno una velocità casuale
+		asteroidi[i].velocitaX = RandomDouble(-2, 2);
+		asteroidi[i].velocitaY = RandomDouble(1, 3);
+
+		// Scelgo una delle tre immagini grandi
+		asteroidi[i].immagine = RandomInt(0, 2);
+
+		// Imposto la grandezza come grande
+		asteroidi[i].grandezza = 3;
+
+		// Attivo l'asteroide
+		asteroidi[i].attivo = true;
+	}
+}
 void run() {
 	bool menu = true;
 	int modalita = 0;
@@ -155,6 +216,8 @@ void run() {
 
 	//menu navicelle 
 	caricaNavicelle();
+	//Carica tutte le immagini degli asteroidi per la modalita 1 
+	caricaAsteroidi();
 
 	bool mousePrima = false;
 
@@ -260,9 +323,9 @@ void run() {
 
 			// Controlla se è stato fatto un nuovo clic del mouse.
 		}
-		else if (modalita == 1) {
+		else if (modalita == 1) { //modalita 1
+			//1) carico delle immagini degli asteroidi(fuori dal run)
 
-			// movimento e navicella della modalita 1
 
 		}
 		// Schermata di scelta delle navicelle
