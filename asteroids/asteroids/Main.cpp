@@ -191,7 +191,91 @@ float velocitaY[NUM_ASTEROIDI]; //velocita orizzontale e verticale
 int immagini[NUM_ASTEROIDI];//indice dell immagine da usare
 int grandezze[NUM_ASTEROIDI];// 3 = grande , 2= medio , 1=piccolo per gli asteroidi in totale sono 9 immagini
 bool attivi[NUM_ASTEROIDI]; // indica de lasteroide e ancora presente o se e stato eliminato
+// Posizione della navicella
+float xNavicella = 500;
+float yNavicella = 810;
+// Angolo verso cui è rivolta la navicella
+float angoloNavicella = 0;
+// Angoli delle 8 direzioni possibili
+float direzioni[8] = {
+	0.0f,
+	0.785f,
+	1.60f,
+	2.355f,
+	3.15f,
+	3.925f,
+	4.70f,
+	5.495f
+};
+// Indice della direzione scelta
+int direzioneScelta = 0;
 
+//funzione che calcola la direzione della navicella verso il mouse 
+void aggiornaDirezioneNavicella() {
+	//legge la posizione attuale del mouse
+	float mouseX = MouseX();
+	float mouseY = MouseY();
+	//calcola la differenza tra mouse e navicella
+	float differenzaX = mouseX - xNavicella; // indica quanto e spostato in alto o in basso
+	float differenzaY = mouseY - yNavicella;// calcola lango necessario per puntare verso il mouse 
+	// Scelgo una delle 8 direzioni in base alla posizione del mouse
+	// Calcola la distanza tra il mouse e la navicella
+	float distanza = sqrt(differenzaX * differenzaX + differenzaY * differenzaY);
+	// Calcola le componenti della direzione verso il mouse
+		//evita la divisione per zero
+	if (distanza == 0) {
+		return;
+	}
+	float componenteX = differenzaX / distanza;
+	float componenteY = differenzaY / distanza;
+	//memorizza la differenza minore tra la direzione del mouse e una delle 8 direzioni
+float differenzaMinima = 2.0f;
+
+//controlla tutte le 8 direzioni disponibili
+for (int i = 0; i < 8; i++) {
+    //calcola le componenti della direzione corrente
+    float direzioneX = cos(direzioni[i]);
+    float direzioneY = sin(direzioni[i]);
+
+    //calcola quanto la direzione corrente è diversa da quella del mouse
+    float differenza = (componenteX - direzioneX) * (componenteX - direzioneX) +
+                       (componenteY - direzioneY) * (componenteY - direzioneY);
+
+    //se questa direzione è la più vicina, la memorizza
+    if (differenza < differenzaMinima) {
+        differenzaMinima = differenza;
+        direzioneScelta = i;
+    }
+}
+
+//imposta l'angolo della navicella
+angoloNavicella = direzioni[direzioneScelta];
+	if (differenzaX > 0 && differenzaY == 0) {
+		angoloNavicella = direzioni[0];
+	}
+	else if (differenzaX > 0 && differenzaY > 0) {
+		angoloNavicella = direzioni[1];
+	}
+	else if (differenzaX == 0 && differenzaY > 0) {
+		angoloNavicella = direzioni[2];
+	}
+	else if (differenzaX < 0 && differenzaY > 0) {
+		angoloNavicella = direzioni[3];
+	}
+	else if (differenzaX < 0 && differenzaY == 0) {
+		angoloNavicella = direzioni[4];
+	}
+	else if (differenzaX < 0 && differenzaY < 0) {
+		angoloNavicella = direzioni[5];
+	}
+	else if (differenzaX == 0 && differenzaY < 0) {
+		angoloNavicella = direzioni[6];
+	}
+	else if (differenzaX > 0 && differenzaY < 0) {
+		angoloNavicella = direzioni[7];
+	}
+}
+	
 
 
 // array che contiene tutti gli asteroidi della partita
@@ -236,8 +320,8 @@ void inizializzaAsteroidi() {
 // Disegna la navicella selezionata al centro dello schermo
 void DisegnaNavicellaGiocatore() {
 	
-	int xNavicella = (IMM2D_WIDTH - 40) / 2;
-	int yNavicella = IMM2D_HEIGHT - 40 - 150;
+	 xNavicella = (IMM2D_WIDTH - 40) / 2;
+	 yNavicella = IMM2D_HEIGHT - 40 - 400;
 
 	DrawImage(xNavicella, yNavicella, imgNaviPiccole[scelta]);
 }
@@ -358,6 +442,9 @@ void run() {
 		}
 
 		else if (modalita == 1) { //modalita 1
+			//aggiunta della direzioen della navicella in base al mouse
+			aggiornaDirezioneNavicella();
+
 			DisegnaNavicellaGiocatore(); 
 			// Inizializzo gli asteroidi solo la prima volta che entro nella partita
 			if (partitaInizializzata == false) { //controlla se la partita non è ancora stata inizializzata.
