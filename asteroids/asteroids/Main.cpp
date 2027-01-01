@@ -210,77 +210,6 @@ float direzioni[8] = {
 // Indice della direzione scelta
 int direzioneScelta = 0;
 
-//funzione che calcola la direzione della navicella verso il mouse 
-void aggiornaDirezioneNavicella() {
-	//legge la posizione attuale del mouse
-	float mouseX = MouseX();
-	float mouseY = MouseY();
-	//calcola la differenza tra mouse e navicella
-	float differenzaX = mouseX - xNavicella; // indica quanto e spostato in alto o in basso
-	float differenzaY = mouseY - yNavicella;// calcola lango necessario per puntare verso il mouse 
-	// Scelgo una delle 8 direzioni in base alla posizione del mouse
-	// Calcola la distanza tra il mouse e la navicella
-	float distanza = sqrt(differenzaX * differenzaX + differenzaY * differenzaY);
-	// Calcola le componenti della direzione verso il mouse
-		//evita la divisione per zero
-	if (distanza == 0) {
-		return;
-	}
-	float componenteX = differenzaX / distanza;
-	float componenteY = differenzaY / distanza;
-	//memorizza la differenza minore tra la direzione del mouse e una delle 8 direzioni
-float differenzaMinima = 2.0f;
-
-//controlla tutte le 8 direzioni disponibili
-for (int i = 0; i < 8; i++) {
-    //calcola le componenti della direzione corrente
-    float direzioneX = cos(direzioni[i]);
-    float direzioneY = sin(direzioni[i]);
-
-    //calcola quanto la direzione corrente è diversa da quella del mouse
-    float differenza = (componenteX - direzioneX) * (componenteX - direzioneX) +
-                       (componenteY - direzioneY) * (componenteY - direzioneY);
-
-    //se questa direzione è la più vicina, la memorizza
-    if (differenza < differenzaMinima) {
-        differenzaMinima = differenza;
-        direzioneScelta = i;
-    }
-}
-
-//imposta l'angolo della navicella
-angoloNavicella = direzioni[direzioneScelta];
-	if (differenzaX > 0 && differenzaY == 0) {
-		angoloNavicella = direzioni[0];
-	}
-	else if (differenzaX > 0 && differenzaY > 0) {
-		angoloNavicella = direzioni[1];
-	}
-	else if (differenzaX == 0 && differenzaY > 0) {
-		angoloNavicella = direzioni[2];
-	}
-	else if (differenzaX < 0 && differenzaY > 0) {
-		angoloNavicella = direzioni[3];
-	}
-	else if (differenzaX < 0 && differenzaY == 0) {
-		angoloNavicella = direzioni[4];
-	}
-	else if (differenzaX < 0 && differenzaY < 0) {
-		angoloNavicella = direzioni[5];
-	}
-	else if (differenzaX == 0 && differenzaY < 0) {
-		angoloNavicella = direzioni[6];
-	}
-	else if (differenzaX > 0 && differenzaY < 0) {
-		angoloNavicella = direzioni[7];
-	}
-}
-	
-
-
-// array che contiene tutti gli asteroidi della partita
-
-
 // Controlla se la partita è già stata iniziata
 bool partitaInizializzata = false;
 //funzione che inizializza gli asteroidi/che crea gli asteroidi 
@@ -318,14 +247,91 @@ void inizializzaAsteroidi() {
 }
 
 // Disegna la navicella selezionata al centro dello schermo
+// Disegna la navicella selezionata al centro dello schermo
+void DisegnaNave() {
+
+	xNavicella = (IMM2D_WIDTH - 40) / 2;
+	yNavicella = IMM2D_HEIGHT - 40 - 400;
+
+	Image immagineNave = imgNaviPiccole[scelta];
+	int larghezzaNave = ImageWidth(immagineNave);
+	int altezzaNave = ImageHeight(immagineNave);
+	float angoloRotazione = angoloNavicella + 1.57f;   //la punta del png guarda in alto
+
+	DrawImage(0, 0, immagineNave);   //disegno la nave nell'angolo
+
+	for (int colonna = 0; colonna < larghezzaNave; colonna++) {
+		for (int riga = 0; riga < altezzaNave; riga++) {
+			Color colorePixel = ReadPixel(colonna, riga);
+			if (colorePixel != Black) {
+				//quanto il pixel e' lontano dal centro della nave
+				int distanzaX = colonna - larghezzaNave / 2;
+				int distanzaY = riga - altezzaNave / 2;
+				//giro il pixel con cos e sin
+				int nuovaX = xNavicella + distanzaX * cos(angoloRotazione) - distanzaY * sin(angoloRotazione);
+				int nuovaY = yNavicella + distanzaX * sin(angoloRotazione) + distanzaY * cos(angoloRotazione);
+				DrawRectangle(nuovaX, nuovaY, 2, 2, colorePixel);
+			}
+		}
+	}
+	DrawRectangle(0, 0, larghezzaNave, altezzaNave, Black); //cancello la nave nell'angolo
+}
 void DisegnaNavicellaGiocatore() {
 	
 	 xNavicella = (IMM2D_WIDTH - 40) / 2;
 	 yNavicella = IMM2D_HEIGHT - 40 - 400;
 
-	DrawImage(xNavicella, yNavicella, imgNaviPiccole[scelta]);
+	DrawImage(xNavicella + 20, yNavicella + 20, angoloNavicella + 1.57f);
+}
+//funzione che calcola la direzione della navicella verso il mouse
+void aggiornaDirezioneNavicella() {
+
+	//legge la posizione attuale del mouse
+	float mouseX = MouseX();
+	float mouseY = MouseY();
+
+	//calcola la differenza tra mouse e navicella
+	float differenzaX = mouseX - xNavicella;
+	float differenzaY = mouseY - yNavicella;
+
+	//calcola la distanza tra mouse e navicella
+	float distanza = sqrt(differenzaX * differenzaX + differenzaY * differenzaY);
+
+	//evita la divisione per zero
+	if (distanza == 0) {
+		return;
+	}
+
+	//calcola le componenti della direzione verso il mouse
+	float componenteX = differenzaX / distanza;
+	float componenteY = differenzaY / distanza;
+
+	//memorizza la differenza minore
+	float differenzaMinima = 2.0f;
+
+	//controlla tutte le 8 direzioni disponibili
+	for (int i = 0; i < 8; i++) {
+
+		//calcola le componenti della direzione corrente
+		float direzioneX = cos(direzioni[i]);
+		float direzioneY = sin(direzioni[i]);
+
+		//calcola quanto la direzione corrente è diversa da quella del mouse
+		float differenza = (componenteX - direzioneX) * (componenteX - direzioneX) +
+			(componenteY - direzioneY) * (componenteY - direzioneY);
+
+		//se questa direzione è la più vicina, la memorizza
+		if (differenza < differenzaMinima) {
+			differenzaMinima = differenza;
+			direzioneScelta = i;
+		}
+	}
+
+	//imposta l'angolo della navicella
+	angoloNavicella = direzioni[direzioneScelta];
 }
 void run() {
+	UseDoubleBuffering(true);
 	srand(time(NULL)); // inizializza il generatore casuale usando il tempo attuale
 
 	bool menu = true;
@@ -445,7 +451,7 @@ void run() {
 			//aggiunta della direzioen della navicella in base al mouse
 			aggiornaDirezioneNavicella();
 
-			DisegnaNavicellaGiocatore(); 
+			DisegnaNave(); 
 			// Inizializzo gli asteroidi solo la prima volta che entro nella partita
 			if (partitaInizializzata == false) { //controlla se la partita non è ancora stata inizializzata.
 				inizializzaAsteroidi(); //richiama la funzione che crea gli asteroidi e assegna loro posizione, velocità e immagine.
@@ -495,6 +501,7 @@ void run() {
 				MouseY() > 495 && MouseY() < 585) {
 				modalita = 2;
 				menu = false;
+				DisegnaNavicellaGiocatore();
 			}
 
 			if (MouseX() > 220 && MouseX() < 780 &&
@@ -509,7 +516,7 @@ void run() {
 				menu = false;
 			}
 		}
-
+		Present();
 		Wait(33);
 	}
 }
