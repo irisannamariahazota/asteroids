@@ -6,7 +6,8 @@
 #include <Windows.h>
 #include <cmath>
 #include <string>
-
+#include <cstdlib> // Per rand(), srand() e RAND_MAX
+#include <ctime>   // Per time(NULL)
 //funzione delle stelle che ruotano
 void StellaRuotante(int origX, int origY, int raggio, Color colore, float angolo) {
 	int ampiezzaGiro = 25;
@@ -176,7 +177,7 @@ struct Asteroide {
 	bool attivo; // indica de lasteroide e ancora presente o se e stato eliminato
 };
 //numero massimo di asteroidi presenti contemporaneamente mentre si sta giocando
-const int NUM_ASTEROIDI = 30;
+const int NUM_ASTEROIDI = 40;
 
 // array che contiene tutti gli asteroidi della partita
 Asteroide asteroidi[NUM_ASTEROIDI];
@@ -186,29 +187,39 @@ bool partitaInizializzata = false;
 //funzione che inizializza gli asteroidi/che crea gli asteroidi 
 void inizializzaAsteroidi() {
 	int numeroAsteroidi = 0;
-	numeroAsteroidi = 5;
+	numeroAsteroidi = 20;
 
 	for (int i = 0; i < numeroAsteroidi; i++) {
 
 		// Scelgo una posizione casuale
-		asteroidi[i].x = RandomInt(0, IMM2D_WIDTH - 90);
-		asteroidi[i].y = RandomInt(0, 200);
+		asteroidi[i].x = rand() % (IMM2D_WIDTH - 90 + 1);
+		asteroidi[i].y = rand() % 201;
 
 		// Assegno una velocità casuale
-		asteroidi[i].velocitaX = RandomDouble(-2, 2);
-		asteroidi[i].velocitaY = RandomDouble(1, 3);
+		asteroidi[i].velocitaX = -2 + rand() % 5;
+		asteroidi[i].velocitaY = 1 + rand() % 3;
 
-		// Scelgo una delle tre immagini grandi
-		asteroidi[i].immagine = RandomInt(0, 2);
-
-		// Imposto la grandezza come grande
-		asteroidi[i].grandezza = 3;
+		
+		// Scelgo il tipo di asteroide
+		if (i < 12) {
+			// I primi 12 sono grandi
+			asteroidi[i].immagine = rand() % 3;
+			asteroidi[i].grandezza = 3;
+		}
+		else {
+			// Gli altri 8 sono medi
+			asteroidi[i].immagine = 3 + rand() % 3;
+			asteroidi[i].grandezza = 2;
+		}
 
 		// Attivo l'asteroide
 		asteroidi[i].attivo = true;
 	}
+	}
 }
 void run() {
+	srand(time(NULL)); // inizializza il generatore casuale usando il tempo attuale
+
 	bool menu = true;
 	int modalita = 0;
 	// 1. La variabile parte da 0 FUORI dal while
