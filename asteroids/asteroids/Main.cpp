@@ -167,53 +167,55 @@ void caricaAsteroidi() {
 		imgAsteroidi[i] = LoadImage(nomiAsteroidi[i]);
 	}
 }
-
-//struttura che contiene tutte le infromazioni di un asteroide
-struct Asteroide {
-	float x, y;
-	float velocitaX, velocitaY; //velocita orizzontale e verticale
-	int immagine; //indice dell immagine da usare
-	int grandezza; // 3 = grande , 2= medio , 1=piccolo per gli asteroidi in totale sono 9 immagini
-	bool attivo; // indica de lasteroide e ancora presente o se e stato eliminato
-};
 //numero massimo di asteroidi presenti contemporaneamente mentre si sta giocando
 const int NUM_ASTEROIDI = 40;
+//struttura che contiene tutte le infromazioni di un asteroide
+	float posizioneX[NUM_ASTEROIDI];
+	float posizioneY[NUM_ASTEROIDI];
+	float velocitaX[NUM_ASTEROIDI]; //velocita orizzontale e verticale
+	float velocitaY[NUM_ASTEROIDI]; //velocita orizzontale e verticale
+	int immagini[NUM_ASTEROIDI];//indice dell immagine da usare
+	int grandezze[NUM_ASTEROIDI];// 3 = grande , 2= medio , 1=piccolo per gli asteroidi in totale sono 9 immagini
+	bool attivi[NUM_ASTEROIDI]; // indica de lasteroide e ancora presente o se e stato eliminato
+
+
 
 // array che contiene tutti gli asteroidi della partita
-Asteroide asteroidi[NUM_ASTEROIDI];
+
 
 // Controlla se la partita è già stata iniziata
 bool partitaInizializzata = false;
 //funzione che inizializza gli asteroidi/che crea gli asteroidi 
+int numeroAsteroidi = 0;
 void inizializzaAsteroidi() {
-	int numeroAsteroidi = 0;
-	numeroAsteroidi = 20;
+	numeroAsteroidi = 1;
 
 	for (int i = 0; i < numeroAsteroidi; i++) {
 
 		// Scelgo una posizione casuale
-		asteroidi[i].x = rand() % (IMM2D_WIDTH - 90 + 1);
-		asteroidi[i].y = rand() % 201;
+		posizioneX[i] = rand() % (IMM2D_WIDTH - 90 + 1);
+		posizioneY[i] = rand() % 201;
 
 		// Assegno una velocità casuale
-		asteroidi[i].velocitaX = -2 + rand() % 5;
-		asteroidi[i].velocitaY = 1 + rand() % 3;
+		velocitaX[i] = -2 + rand() % 5;
+		velocitaY[i] = 1 + rand() % 3;
 
-		
+
+
 		// Scelgo il tipo di asteroide
 		if (i < 12) {
 			// I primi 12 sono grandi
-			asteroidi[i].immagine = rand() % 3;
-			asteroidi[i].grandezza = 3;
+			immagini[i] = rand() % 3;
+			grandezze[i] = 3;
 		}
 		else {
 			// Gli altri 8 sono medi
-			asteroidi[i].immagine = 3 + rand() % 3;
-			asteroidi[i].grandezza = 2;
+			immagini[i] = 3 + rand() % 3;
+			grandezze[i] = 2;
 		}
 
 		// Attivo l'asteroide
-		asteroidi[i].attivo = true;
+		attivi[i] = true;
 	}
 	}
 
@@ -335,7 +337,27 @@ void run() {
 			// Controlla se è stato fatto un nuovo clic del mouse.
 		}
 		else if (modalita == 1) { //modalita 1
-			//1) carico delle immagini degli asteroidi(fuori dal run)
+			// Inizializzo gli asteroidi solo la prima volta che entro nella partita
+			if (partitaInizializzata == false) { //controlla se la partita non è ancora stata inizializzata.
+				inizializzaAsteroidi(); //richiama la funzione che crea gli asteroidi e assegna loro posizione, velocità e immagine.
+				partitaInizializzata = true; //registra che gli asteroidi sono stati inizializzati, così non vengono ricreati a ogni fotogramma
+			}
+			// Movimento e disegno degli asteroidi
+			for (int i = 0; i < numeroAsteroidi; i++) {
+				//il for apre le istruzione per tutti gli asteroidi presenti nella partita mentre
+				//l indice gli identifica
+
+				if (attivi[i] == true) {
+					// Aggiorno la posizione
+					posizioneX[i] += velocitaX[i];
+					posizioneY[i] += velocitaY[i];
+					// Disegno l'immagine dell'asteroide
+					DrawImage((int)posizioneX[i],
+						(int)posizioneY[i],
+						imgAsteroidi[immagini[i]]);
+				}
+			}
+
 
 
 		}
