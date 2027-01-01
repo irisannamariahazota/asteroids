@@ -188,7 +188,7 @@ bool partitaInizializzata = false;
 //funzione che inizializza gli asteroidi/che crea gli asteroidi 
 int numeroAsteroidi = 0;
 void inizializzaAsteroidi() {
-	numeroAsteroidi = 1;
+	numeroAsteroidi = 10;
 
 	for (int i = 0; i < numeroAsteroidi; i++) {
 
@@ -197,19 +197,19 @@ void inizializzaAsteroidi() {
 		posizioneY[i] = rand() % 201;
 
 		// Assegno una velocità casuale
-		velocitaX[i] = -2 + rand() % 5;
-		velocitaY[i] = 1 + rand() % 3;
+		velocitaX[i] = -2 + rand() % 3;
+		velocitaY[i] = 1 + rand() % 2;
 
 
 
 		// Scelgo il tipo di asteroide
-		if (i < 12) {
-			// I primi 12 sono grandi
+		if (i < 7) {
+			// I primi 10 sono grandi
 			immagini[i] = rand() % 3;
 			grandezze[i] = 3;
 		}
 		else {
-			// Gli altri 8 sono medi
+			// Gli altri  sono medi
 			immagini[i] = 3 + rand() % 3;
 			grandezze[i] = 2;
 		}
@@ -336,6 +336,7 @@ void run() {
 
 			// Controlla se è stato fatto un nuovo clic del mouse.
 		}
+
 		else if (modalita == 1) { //modalita 1
 			// Inizializzo gli asteroidi solo la prima volta che entro nella partita
 			if (partitaInizializzata == false) { //controlla se la partita non è ancora stata inizializzata.
@@ -357,10 +358,8 @@ void run() {
 						imgAsteroidi[immagini[i]]);
 				}
 			}
-
-
-
 		}
+
 		// Schermata di scelta delle navicelle
 		else if (modalita == 4) {
 			schermataNavicelle(click, angolo);
