@@ -57,9 +57,22 @@ const char* nomi[8] = {
 	"1navicella.png", "2navicella.png", "3navicella.png", "4navicella.png",
 	"5navicella.png", "6navicella.png", "7navicella.png", "8navicella.png"
 };
+Image imgNaviPiccole[8];
+const char* nomiNaviPiccole[8] = {
+	"1navicella_piccola.png",
+	"2navicella_piccola.png",
+	"3navicella_piccola.png",
+	"4navicella_piccola.png",
+	"5navicella_piccola.png",
+	"6navicella_piccola.png",
+	"7navicella_piccola.png",
+	"8navicella_piccola.png"
+};
+
 void caricaNavicelle() {
-	for (int i = 0;i < 8;i++) {
+	for (int i = 0; i < 8; i++) {
 		imgNavi[i] = LoadImage(nomi[i]);
+		imgNaviPiccole[i] = LoadImage(nomiNaviPiccole[i]);
 	}
 }
 // Disegna la navicella
@@ -150,6 +163,7 @@ void schermataNavicelle(bool click, float angolo) {
 //-----------------------------------MODALITA 1------------------------------------
 //1)carico delle immagini degli asteoridi
 Image imgAsteroidi[9];
+//immagini navicelle nella modalita 1
 const char* nomiAsteroidi[9] = {
 	"1asteroide.png",
 	"2asteroide.png",
@@ -170,13 +184,13 @@ void caricaAsteroidi() {
 //numero massimo di asteroidi presenti contemporaneamente mentre si sta giocando
 const int NUM_ASTEROIDI = 40;
 //struttura che contiene tutte le infromazioni di un asteroide
-	float posizioneX[NUM_ASTEROIDI];
-	float posizioneY[NUM_ASTEROIDI];
-	float velocitaX[NUM_ASTEROIDI]; //velocita orizzontale e verticale
-	float velocitaY[NUM_ASTEROIDI]; //velocita orizzontale e verticale
-	int immagini[NUM_ASTEROIDI];//indice dell immagine da usare
-	int grandezze[NUM_ASTEROIDI];// 3 = grande , 2= medio , 1=piccolo per gli asteroidi in totale sono 9 immagini
-	bool attivi[NUM_ASTEROIDI]; // indica de lasteroide e ancora presente o se e stato eliminato
+float posizioneX[NUM_ASTEROIDI];
+float posizioneY[NUM_ASTEROIDI];
+float velocitaX[NUM_ASTEROIDI]; //velocita orizzontale e verticale
+float velocitaY[NUM_ASTEROIDI]; //velocita orizzontale e verticale
+int immagini[NUM_ASTEROIDI];//indice dell immagine da usare
+int grandezze[NUM_ASTEROIDI];// 3 = grande , 2= medio , 1=piccolo per gli asteroidi in totale sono 9 immagini
+bool attivi[NUM_ASTEROIDI]; // indica de lasteroide e ancora presente o se e stato eliminato
 
 
 
@@ -217,8 +231,16 @@ void inizializzaAsteroidi() {
 		// Attivo l'asteroide
 		attivi[i] = true;
 	}
-	}
+}
 
+// Disegna la navicella selezionata al centro dello schermo
+void DisegnaNavicellaGiocatore() {
+	
+	int xNavicella = (IMM2D_WIDTH - 40) / 2;
+	int yNavicella = IMM2D_HEIGHT - 40 - 150;
+
+	DrawImage(xNavicella, yNavicella, imgNaviPiccole[scelta]);
+}
 void run() {
 	srand(time(NULL)); // inizializza il generatore casuale usando il tempo attuale
 
@@ -226,7 +248,6 @@ void run() {
 	int modalita = 0;
 	// 1. La variabile parte da 0 FUORI dal while
 	float angolo = 0.0f;
-
 	//menu navicelle 
 	caricaNavicelle();
 	//Carica tutte le immagini degli asteroidi per la modalita 1 
@@ -302,8 +323,7 @@ void run() {
 			DrawCircle(100, 900, 4, Red);
 
 
-			int mx = MouseX();
-			int my = MouseY();
+			
 			// Titolo
 			titolo(500, 100, 85, White, angolo);
 
@@ -338,6 +358,7 @@ void run() {
 		}
 
 		else if (modalita == 1) { //modalita 1
+			DisegnaNavicellaGiocatore(); 
 			// Inizializzo gli asteroidi solo la prima volta che entro nella partita
 			if (partitaInizializzata == false) { //controlla se la partita non è ancora stata inizializzata.
 				inizializzaAsteroidi(); //richiama la funzione che crea gli asteroidi e assegna loro posizione, velocità e immagine.
