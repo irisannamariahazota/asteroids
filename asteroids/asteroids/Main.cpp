@@ -216,7 +216,7 @@ void inizializzaAsteroidi() {
 		asteroidi[i].attivo = true;
 	}
 	}
-}
+
 void run() {
 	srand(time(NULL)); // inizializza il generatore casuale usando il tempo attuale
 
