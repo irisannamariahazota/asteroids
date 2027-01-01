@@ -329,6 +329,7 @@ void aggiornaDirezioneNavicella() {
 
 	//imposta l'angolo della navicella
 	angoloNavicella = direzioni[direzioneScelta];
+
 }
 void run() {
 	UseDoubleBuffering(true);
@@ -448,6 +449,667 @@ void run() {
 		}
 
 		else if (modalita == 1) { //modalita 1
+			angolo += 0.0f;
+			// Stelle blu e viola animate
+			// Stelle blu, viola, bianche e grigie animate
+		// Tantissime altre stelle mobili
+			StellaRuotante(20, 140, 1, White, angolo);
+			StellaRuotante(90, 30, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(180, 110, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(250, 190, 1, White, angolo);
+			StellaRuotante(330, 30, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(430, 90, 2, White, angolo);
+			StellaRuotante(500, 220, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(590, 40, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(720, 150, 1, White, angolo);
+			StellaRuotante(850, 30, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(990, 120, 1, White, angolo);
+
+			StellaRuotante(30, 270, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(120, 210, 1, White, angolo);
+			StellaRuotante(200, 360, 2, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(290, 290, 1, White, angolo);
+			StellaRuotante(370, 160, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(460, 350, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(550, 280, 1, White, angolo);
+			StellaRuotante(650, 200, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(750, 350, 2, White, angolo);
+			StellaRuotante(850, 240, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(940, 300, 1, MakeColor(170, 180, 195), angolo);
+
+			StellaRuotante(20, 470, 1, White, angolo);
+			StellaRuotante(110, 390, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(220, 490, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(310, 420, 2, White, angolo);
+			StellaRuotante(400, 550, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(490, 450, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(580, 530, 1, White, angolo);
+			StellaRuotante(680, 430, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(790, 500, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(890, 400, 2, White, angolo);
+			StellaRuotante(980, 520, 1, MakeColor(70, 120, 220), angolo);
+
+			StellaRuotante(40, 620, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(130, 730, 1, White, angolo);
+			StellaRuotante(240, 610, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(340, 750, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(450, 650, 2, White, angolo);
+			StellaRuotante(540, 740, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(640, 620, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(740, 780, 1, White, angolo);
+			StellaRuotante(840, 650, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(950, 730, 2, MakeColor(145, 90, 210), angolo);
+
+			StellaRuotante(30, 880, 1, White, angolo);
+			StellaRuotante(120, 950, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(230, 850, 2, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(320, 970, 1, White, angolo);
+			StellaRuotante(410, 880, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(520, 850, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(620, 960, 1, White, angolo);
+			StellaRuotante(710, 880, 2, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(820, 960, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(910, 870, 1, White, angolo);
+			StellaRuotante(990, 960, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(15, 90, 1, White);
+			DrawCircle(75, 180, 1, MakeColor(145, 90, 210));
+			DrawCircle(140, 40, 1, MakeColor(70, 120, 220));
+			DrawCircle(205, 230, 1, White);
+			DrawCircle(275, 80, 1, MakeColor(170, 180, 195));
+			;
+			DrawCircle(700, 80, 1, MakeColor(145, 90, 210));
+			DrawCircle(775, 220, 1, White);
+			DrawCircle(845, 110, 1, MakeColor(70, 120, 220));
+			DrawCircle(915, 200, 2, White);
+			DrawCircle(985, 40, 1, MakeColor(145, 90, 210));
+
+			DrawCircle(45, 330, 1, MakeColor(70, 120, 220));
+			DrawCircle(125, 280, 1, White);
+			DrawCircle(185, 410, 1, MakeColor(170, 180, 195));
+			DrawCircle(255, 350, 1, MakeColor(145, 90, 210));
+			DrawCircle(325, 250, 1, White);
+			DrawCircle(395, 390, 1, MakeColor(70, 120, 220));
+			DrawCircle(465, 300, 2, White);
+			DrawCircle(535, 410, 1, MakeColor(145, 90, 210));
+			DrawCircle(605, 330, 1, MakeColor(170, 180, 195));
+			DrawCircle(675, 390, 1, White);
+			DrawCircle(745, 270, 1, MakeColor(70, 120, 220));
+			DrawCircle(815, 430, 1, MakeColor(145, 90, 210));
+			DrawCircle(885, 330, 1, White);
+			DrawCircle(955, 400, 1, MakeColor(170, 180, 195));
+
+			DrawCircle(20, 510, 1, White);
+			DrawCircle(90, 590, 1, MakeColor(145, 90, 210));
+			
+			DrawCircle(720, 480, 1, MakeColor(170, 180, 195));
+			DrawCircle(790, 620, 2, White);
+			DrawCircle(860, 500, 1, MakeColor(70, 120, 220));
+			DrawCircle(930, 580, 1, MakeColor(145, 90, 210));
+			DrawCircle(990, 490, 1, White);
+
+			DrawCircle(55, 700, 1, MakeColor(170, 180, 195));
+			DrawCircle(125, 800, 1, White);
+			DrawCircle(195, 680, 1, MakeColor(70, 120, 220));
+			DrawCircle(265, 780, 1, MakeColor(145, 90, 210));
+			DrawCircle(335, 690, 2, White);
+			DrawCircle(405, 810, 1, MakeColor(170, 180, 195));
+			DrawCircle(475, 720, 1, MakeColor(70, 120, 220));
+	
+			DrawCircle(825, 820, 1, MakeColor(70, 120, 220));
+			DrawCircle(895, 710, 1, MakeColor(145, 90, 210));
+			DrawCircle(965, 800, 2, White);
+
+			DrawCircle(20, 940, 1, MakeColor(145, 90, 210));
+			DrawCircle(95, 870, 1, White);
+			DrawCircle(165, 980, 1, MakeColor(70, 120, 220));
+			DrawCircle(305, 890, 1, White);
+			DrawCircle(375, 970, 1, MakeColor(145, 90, 210));
+			DrawCircle(445, 900, 1, MakeColor(170, 180, 195));
+			DrawCircle(515, 980, 2, White);
+			DrawCircle(585, 870, 1, MakeColor(70, 120, 220));
+			DrawCircle(655, 950, 1, MakeColor(145, 90, 210));
+		
+			DrawCircle(80, 120, 1, MakeColor(70, 120, 220));
+			DrawCircle(140, 30, 2, MakeColor(145, 90, 210));
+			DrawCircle(200, 110, 1, White);
+			DrawCircle(260, 45, 1, MakeColor(170, 180, 195));
+			DrawCircle(320, 130, 2, MakeColor(70, 120, 220));
+			DrawCircle(380, 35, 1, White);
+			DrawCircle(440, 115, 1, MakeColor(145, 90, 210));
+			DrawCircle(500, 50, 1, White);
+			DrawCircle(560, 135, 2, MakeColor(170, 180, 195));
+			DrawCircle(620, 35, 1, MakeColor(70, 120, 220));
+			DrawCircle(680, 120, 1, White);
+		
+
+			DrawCircle(35, 200, 1, MakeColor(145, 90, 210));
+			DrawCircle(95, 270, 2, White);
+			DrawCircle(155, 190, 1, MakeColor(70, 120, 220));
+			DrawCircle(215, 280, 1, MakeColor(170, 180, 195));
+			DrawCircle(275, 210, 1, White);
+			DrawCircle(335, 290, 2, MakeColor(145, 90, 210));
+
+			DrawCircle(755, 195, 2, MakeColor(170, 180, 195));
+			DrawCircle(815, 285, 1, White);
+			DrawCircle(875, 205, 1, MakeColor(145, 90, 210));
+			DrawCircle(935, 275, 1, MakeColor(70, 120, 220));
+			DrawCircle(995, 200, 2, White);
+			DrawCircle(45, 15, 1, White);
+			DrawCircle(110, 65, 1, MakeColor(70, 120, 220));
+			DrawCircle(175, 20, 2, MakeColor(145, 90, 210));
+			DrawCircle(235, 75, 1, White);
+			DrawCircle(295, 15, 1, MakeColor(170, 180, 195));
+
+			DrawCircle(595, 65, 1, MakeColor(170, 180, 195));
+			DrawCircle(655, 20, 2, MakeColor(70, 120, 220));
+			DrawCircle(715, 75, 1, White);
+			DrawCircle(775, 15, 1, MakeColor(145, 90, 210));
+			DrawCircle(835, 65, 1, MakeColor(170, 180, 195));
+			DrawCircle(895, 20, 2, White);
+			DrawCircle(15, 245, 1, White);
+	
+			DrawCircle(795, 315, 1, MakeColor(145, 90, 210));
+			DrawCircle(855, 250, 2, White);
+			DrawCircle(915, 320, 1, MakeColor(170, 180, 195));
+			DrawCircle(45, 485, 1, MakeColor(70, 120, 220));
+		
+			DrawCircle(585, 550, 2, MakeColor(145, 90, 210));
+			DrawCircle(645, 480, 1, White);
+			DrawCircle(705, 550, 1, MakeColor(70, 120, 220));
+			DrawCircle(765, 485, 1, MakeColor(145, 90, 210));
+			DrawCircle(825, 550, 2, White);
+			DrawCircle(885, 480, 1, MakeColor(170, 180, 195));
+			DrawCircle(945, 550, 1, MakeColor(70, 120, 220));
+			DrawCircle(15, 735, 1, White);
+			DrawCircle(75, 805, 2, MakeColor(145, 90, 210));
+			DrawCircle(135, 735, 1, MakeColor(70, 120, 220));
+			DrawCircle(195, 805, 1, White);
+			DrawCircle(255, 735, 1, MakeColor(170, 180, 195));
+			DrawCircle(315, 805, 2, MakeColor(70, 120, 220));
+			DrawCircle(375, 735, 1, White);
+			DrawCircle(435, 805, 1, MakeColor(145, 90, 210));
+			DrawCircle(495, 735, 1, MakeColor(170, 180, 195));
+			DrawCircle(555, 805, 2, White);
+	
+			DrawCircle(105, 975, 1, White);
+			DrawCircle(165, 915, 2, MakeColor(70, 120, 220));
+			DrawCircle(225, 975, 1, MakeColor(170, 180, 195));
+			DrawCircle(285, 915, 1, White);
+			DrawCircle(345, 975, 1, MakeColor(145, 90, 210));
+			DrawCircle(405, 915, 2, MakeColor(70, 120, 220));
+			DrawCircle(465, 975, 1, White);
+
+			DrawCircle(390, 150, 1, MakeColor(70, 120, 220));
+			StellaRuotante(630, 110, 1, MakeColor(145, 90, 210), angolo);
+			DrawCircle(780, 90, 2, White);
+			StellaRuotante(920, 60, 1, MakeColor(170, 180, 195), angolo);
+			DrawCircle(75, 430, 1, White);
+			StellaRuotante(160, 320, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(270, 390, 2, MakeColor(145, 90, 210));
+			StellaRuotante(350, 520, 1, White, angolo);
+			DrawCircle(530, 350, 1, MakeColor(170, 180, 195));
+			StellaRuotante(610, 300, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(770, 390, 1, White);
+			StellaRuotante(920, 380, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(80, 680, 1, White, angolo);
+			DrawCircle(180, 760, 1, MakeColor(145, 90, 210));
+			StellaRuotante(280, 590, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(370, 700, 2, White);
+			
+			DrawCircle(190, 820, 2, White);
+			StellaRuotante(290, 920, 1, MakeColor(145, 90, 210), angolo);
+			DrawCircle(390, 990, 1, MakeColor(170, 180, 195));
+			StellaRuotante(500, 940, 1, White, angolo);
+		
+			DrawCircle(475, 175, 1, MakeColor(70, 120, 220));
+			DrawCircle(560, 100, 1, White);
+			DrawCircle(645, 175, 1, MakeColor(145, 90, 210));
+			DrawCircle(765, 45, 1, MakeColor(170, 180, 195));
+			DrawCircle(900, 90, 1, White);
+			DrawCircle(960, 220, 1, MakeColor(70, 120, 220));
+			DrawCircle(65, 230, 1, MakeColor(145, 90, 210));
+			DrawCircle(155, 300, 1, White);
+			DrawCircle(260, 250, 1, MakeColor(170, 180, 195));
+			DrawCircle(345, 330, 1, MakeColor(70, 120, 220));
+			DrawCircle(425, 220, 1, White);
+			DrawCircle(515, 320, 1, MakeColor(145, 90, 210));
+
+			DrawCircle(355, 390, 1, White);
+			DrawCircle(455, 480, 1, MakeColor(170, 180, 195));
+			DrawCircle(555, 420, 1, MakeColor(70, 120, 220));
+			DrawCircle(650, 490, 1, White);
+			DrawCircle(755, 420, 1, MakeColor(145, 90, 210));
+			DrawCircle(855, 470, 1, MakeColor(170, 180, 195));
+			DrawCircle(960, 430, 1, White);
+		
+			DrawCircle(45, 760, 1, White);
+			DrawCircle(155, 850, 1, MakeColor(145, 90, 210));
+			DrawCircle(255, 730, 1, MakeColor(70, 120, 220));
+			DrawCircle(355, 840, 1, White);
+			DrawCircle(465, 760, 1, MakeColor(170, 180, 195));
+			DrawCircle(555, 830, 1, MakeColor(145, 90, 210));
+			DrawCircle(665, 750, 1, White);
+			DrawCircle(765, 850, 1, MakeColor(70, 120, 220));
+			DrawCircle(855, 780, 1, MakeColor(145, 90, 210));
+	
+			DrawCircle(780, 950, 1, MakeColor(70, 120, 220));
+			DrawCircle(870, 990, 1, White);
+			DrawCircle(960, 940, 1, MakeColor(145, 90, 210));
+			DrawCircle(55, 85, 1, White);
+			DrawCircle(145, 75, 1, MakeColor(70, 120, 220));
+			DrawCircle(220, 145, 1, MakeColor(145, 90, 210));
+			DrawCircle(300, 75, 1, White);
+			DrawCircle(375, 105, 1, MakeColor(170, 180, 195));
+			DrawCircle(470, 35, 1, White);
+			DrawCircle(545, 165, 1, MakeColor(70, 120, 220));
+			DrawCircle(650, 100, 1, MakeColor(145, 90, 210));
+			DrawCircle(775, 80, 1, White);
+			DrawCircle(910, 45, 1, MakeColor(170, 180, 195));
+			DrawCircle(65, 195, 1, MakeColor(145, 90, 210));
+			DrawCircle(165, 235, 1, White);
+			DrawCircle(275, 225, 1, MakeColor(70, 120, 220));
+			DrawCircle(355, 245, 1, MakeColor(170, 180, 195));
+			DrawCircle(475, 255, 1, White);
+			DrawCircle(610, 190, 1, MakeColor(145, 90, 210));
+			DrawCircle(700, 250, 1, MakeColor(70, 120, 220));
+			DrawCircle(800, 190, 1, White);
+			DrawCircle(920, 225, 1, MakeColor(170, 180, 195));
+	
+			DrawCircle(875, 350, 1, MakeColor(170, 180, 195));
+			DrawCircle(965, 450, 1, White);
+			DrawCircle(75, 525, 1, MakeColor(70, 120, 220));
+			DrawCircle(175, 570, 1, White);
+
+			DrawCircle(965, 690, 1, MakeColor(70, 120, 220));
+			DrawCircle(75, 750, 1, White);
+			DrawCircle(175, 790, 1, MakeColor(145, 90, 210));
+			DrawCircle(275, 850, 1, MakeColor(70, 120, 220));
+			DrawCircle(365, 790, 1, White);
+			DrawCircle(475, 850, 1, MakeColor(170, 180, 195));
+			DrawCircle(565, 790, 1, MakeColor(145, 90, 210));
+			DrawCircle(665, 850, 1, White);
+			DrawCircle(775, 790, 1, MakeColor(70, 120, 220));
+			DrawCircle(875, 850, 1, MakeColor(145, 90, 210));
+			DrawCircle(965, 790, 1, White);
+			DrawCircle(75, 960, 1, MakeColor(70, 120, 220));
+			DrawCircle(175, 900, 1, White);
+			DrawCircle(275, 960, 1, MakeColor(145, 90, 210));
+			DrawCircle(365, 950, 1, MakeColor(170, 180, 195));
+			DrawCircle(475, 900, 1, White);
+			DrawCircle(565, 970, 1, MakeColor(70, 120, 220));
+			DrawCircle(665, 920, 1, MakeColor(145, 90, 210));
+			DrawCircle(775, 970, 1, White);
+			DrawCircle(875, 920, 1, MakeColor(170, 180, 195));
+			StellaRuotante(20, 140, 1, White, angolo);
+			StellaRuotante(90, 30, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(180, 110, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(250, 190, 1, White, angolo);
+			StellaRuotante(330, 30, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(430, 90, 2, White, angolo);
+			StellaRuotante(500, 220, 1, MakeColor(70, 120, 220), angolo);
+
+			StellaRuotante(550, 280, 1, White, angolo);
+			StellaRuotante(650, 200, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(750, 350, 2, White, angolo);
+			StellaRuotante(850, 240, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(940, 300, 1, MakeColor(170, 180, 195), angolo);
+
+			StellaRuotante(20, 470, 1, White, angolo);
+			StellaRuotante(110, 390, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(220, 490, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(310, 420, 2, White, angolo);
+			StellaRuotante(400, 550, 1, MakeColor(170, 180, 195), angolo);
+		
+			StellaRuotante(240, 610, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(340, 750, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(450, 650, 2, White, angolo);
+			StellaRuotante(540, 740, 1, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(640, 620, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(740, 780, 1, White, angolo);
+			StellaRuotante(840, 650, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(950, 730, 2, MakeColor(145, 90, 210), angolo);
+
+			StellaRuotante(30, 880, 1, White, angolo);
+			StellaRuotante(120, 950, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(230, 850, 2, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(320, 970, 1, White, angolo);
+			StellaRuotante(410, 880, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(520, 850, 1, MakeColor(70, 120, 220), angolo);
+			StellaRuotante(620, 960, 1, White, angolo);
+			StellaRuotante(710, 880, 2, MakeColor(145, 90, 210), angolo);
+			StellaRuotante(820, 960, 1, MakeColor(170, 180, 195), angolo);
+			StellaRuotante(910, 870, 1, White, angolo);
+			StellaRuotante(990, 960, 1, MakeColor(70, 120, 220), angolo);
+
+
+			DrawCircle(700, 80, 1, MakeColor(145, 90, 210));
+			DrawCircle(775, 220, 1, White);
+			DrawCircle(845, 110, 1, MakeColor(70, 120, 220));
+			DrawCircle(915, 200, 2, White);
+			DrawCircle(985, 40, 1, MakeColor(145, 90, 210));
+
+			DrawCircle(45, 330, 1, MakeColor(70, 120, 220));
+			DrawCircle(125, 280, 1, White);
+			DrawCircle(185, 410, 1, MakeColor(170, 180, 195));
+			DrawCircle(255, 350, 1, MakeColor(145, 90, 210));
+			DrawCircle(325, 250, 1, White);
+			DrawCircle(395, 390, 1, MakeColor(70, 120, 220));
+			DrawCircle(465, 300, 2, White);
+			DrawCircle(535, 410, 1, MakeColor(145, 90, 210));
+			DrawCircle(605, 330, 1, MakeColor(170, 180, 195));
+			DrawCircle(675, 390, 1, White);
+			DrawCircle(745, 270, 1, MakeColor(70, 120, 220));
+	
+			DrawCircle(510, 620, 1, MakeColor(70, 120, 220));
+			DrawCircle(580, 460, 1, MakeColor(145, 90, 210));
+			DrawCircle(650, 550, 1, White);
+			DrawCircle(720, 480, 1, MakeColor(170, 180, 195));
+			DrawCircle(790, 620, 2, White);
+			DrawCircle(860, 500, 1, MakeColor(70, 120, 220));
+			DrawCircle(930, 580, 1, MakeColor(145, 90, 210));
+			DrawCircle(990, 490, 1, White);
+
+			DrawCircle(55, 700, 1, MakeColor(170, 180, 195));
+			DrawCircle(125, 800, 1, White);
+			DrawCircle(195, 680, 1, MakeColor(70, 120, 220));
+			
+			DrawCircle(685, 810, 1, MakeColor(170, 180, 195));
+			DrawCircle(755, 700, 1, White);
+			DrawCircle(825, 820, 1, MakeColor(70, 120, 220));
+			DrawCircle(895, 710, 1, MakeColor(145, 90, 210));
+			DrawCircle(965, 800, 2, White);
+
+			DrawCircle(20, 940, 1, MakeColor(145, 90, 210));
+			DrawCircle(95, 870, 1, White);
+			DrawCircle(165, 980, 1, MakeColor(70, 120, 220));
+			DrawCircle(305, 890, 1, White);
+			DrawCircle(375, 970, 1, MakeColor(145, 90, 210));
+			DrawCircle(445, 900, 1, MakeColor(170, 180, 195));
+			DrawCircle(515, 980, 2, White);
+			DrawCircle(585, 870, 1, MakeColor(70, 120, 220));
+			DrawCircle(655, 950, 1, MakeColor(145, 90, 210));
+			DrawCircle(725, 890, 1, White);
+			DrawCircle(795, 980, 1, MakeColor(170, 180, 195));
+			DrawCircle(865, 900, 1, MakeColor(70, 120, 220));
+			DrawCircle(935, 970, 1, White);
+			DrawCircle(620, 35, 1, MakeColor(70, 120, 220));
+			DrawCircle(680, 120, 1, White);
+			DrawCircle(740, 45, 2, MakeColor(145, 90, 210));
+			DrawCircle(800, 130, 1, MakeColor(170, 180, 195));
+			DrawCircle(860, 35, 1, White);
+			DrawCircle(920, 115, 1, MakeColor(70, 120, 220));
+			DrawCircle(980, 50, 2, MakeColor(145, 90, 210));
+
+			DrawCircle(35, 200, 1, MakeColor(145, 90, 210));
+			DrawCircle(95, 270, 2, White);
+			DrawCircle(155, 190, 1, MakeColor(70, 120, 220));
+			DrawCircle(215, 280, 1, MakeColor(170, 180, 195));
+			DrawCircle(275, 210, 1, White);
+			DrawCircle(335, 290, 2, MakeColor(145, 90, 210));
+			DrawCircle(395, 200, 1, MakeColor(70, 120, 220));
+			DrawCircle(455, 275, 1, White);
+			DrawCircle(515, 195, 1, MakeColor(170, 180, 195));
+			DrawCircle(575, 285, 2, MakeColor(145, 90, 210));
+			DrawCircle(635, 205, 1, White);
+			DrawCircle(695, 280, 1, MakeColor(70, 120, 220));
+			DrawCircle(755, 195, 2, MakeColor(170, 180, 195));
+			DrawCircle(815, 285, 1, White);
+			DrawCircle(875, 205, 1, MakeColor(145, 90, 210));
+			DrawCircle(935, 275, 1, MakeColor(70, 120, 220));
+			DrawCircle(995, 200, 2, White);
+
+			DrawCircle(45, 15, 1, White);
+			DrawCircle(110, 65, 1, MakeColor(70, 120, 220));
+			DrawCircle(175, 20, 2, MakeColor(145, 90, 210));
+
+			DrawCircle(555, 315, 1, MakeColor(145, 90, 210));
+			DrawCircle(615, 250, 2, MakeColor(170, 180, 195));
+			DrawCircle(675, 320, 1, White);
+			DrawCircle(735, 245, 1, MakeColor(70, 120, 220));
+			DrawCircle(795, 315, 1, MakeColor(145, 90, 210));
+			DrawCircle(855, 250, 2, White);
+			DrawCircle(915, 320, 1, MakeColor(170, 180, 195));
+
+
+			DrawCircle(45, 485, 1, MakeColor(70, 120, 220));
+			DrawCircle(105, 550, 2, White);
+			DrawCircle(165, 480, 1, MakeColor(145, 90, 210));
+			DrawCircle(225, 550, 1, MakeColor(170, 180, 195));
+			DrawCircle(285, 485, 1, White);
+			DrawCircle(345, 550, 2, MakeColor(70, 120, 220));
+			DrawCircle(405, 480, 1, MakeColor(145, 90, 210));
+			DrawCircle(465, 550, 1, White);
+			DrawCircle(525, 485, 1, MakeColor(170, 180, 195));
+			DrawCircle(585, 550, 2, MakeColor(145, 90, 210));
+			DrawCircle(645, 480, 1, White);
+
+			DrawCircle(75, 805, 2, MakeColor(145, 90, 210));
+			DrawCircle(135, 735, 1, MakeColor(70, 120, 220));
+			DrawCircle(195, 805, 1, White);
+			DrawCircle(255, 735, 1, MakeColor(170, 180, 195));
+			DrawCircle(315, 805, 2, MakeColor(70, 120, 220));
+			DrawCircle(375, 735, 1, White);
+			DrawCircle(435, 805, 1, MakeColor(145, 90, 210));
+			DrawCircle(495, 735, 1, MakeColor(170, 180, 195));
+			DrawCircle(555, 805, 2, White);
+			DrawCircle(615, 735, 1, MakeColor(70, 120, 220));
+			DrawCircle(675, 805, 1, MakeColor(145, 90, 210));
+			DrawCircle(735, 735, 1, White);
+			DrawCircle(795, 805, 2, MakeColor(170, 180, 195));
+			DrawCircle(855, 735, 1, MakeColor(70, 120, 220));
+			DrawCircle(915, 805, 1, White);
+			DrawCircle(975, 735, 1, MakeColor(145, 90, 210));
+
+			DrawCircle(45, 915, 1, MakeColor(145, 90, 210));
+			DrawCircle(105, 975, 1, White);
+			DrawCircle(165, 915, 2, MakeColor(70, 120, 220));
+			DrawCircle(225, 975, 1, MakeColor(170, 180, 195));
+
+			DrawCircle(705, 975, 1, MakeColor(70, 120, 220));
+			DrawCircle(765, 915, 1, MakeColor(145, 90, 210));
+			DrawCircle(825, 975, 1, White);
+			DrawCircle(885, 915, 2, MakeColor(170, 180, 195));
+			DrawCircle(945, 975, 1, MakeColor(70, 120, 220));
+
+			StellaRuotante(260, 80, 1, White, angolo);
+			DrawCircle(390, 150, 1, MakeColor(70, 120, 220));
+			StellaRuotante(630, 110, 1, MakeColor(145, 90, 210), angolo);
+			DrawCircle(780, 90, 2, White);
+			StellaRuotante(920, 60, 1, MakeColor(170, 180, 195), angolo);
+
+			DrawCircle(75, 430, 1, White);
+			StellaRuotante(160, 320, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(270, 390, 2, MakeColor(145, 90, 210));
+			StellaRuotante(350, 520, 1, White, angolo);
+			DrawCircle(530, 350, 1, MakeColor(170, 180, 195));
+			StellaRuotante(610, 300, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(770, 390, 1, White);
+			StellaRuotante(920, 380, 1, MakeColor(145, 90, 210), angolo);
+
+			StellaRuotante(80, 680, 1, White, angolo);
+			DrawCircle(180, 760, 1, MakeColor(145, 90, 210));
+			StellaRuotante(280, 590, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(370, 700, 2, White);
+		
+
+			StellaRuotante(70, 970, 1, MakeColor(70, 120, 220), angolo);
+			DrawCircle(190, 820, 2, White);
+			StellaRuotante(290, 920, 1, MakeColor(145, 90, 210), angolo);
+			DrawCircle(390, 990, 1, MakeColor(170, 180, 195));
+			StellaRuotante(500, 940, 1, White, angolo);
+			DrawCircle(610, 850, 1, MakeColor(70, 120, 220));
+			StellaRuotante(750, 970, 1, MakeColor(145, 90, 210), angolo);
+			DrawCircle(880, 930, 2, White);
+			DrawCircle(45, 75, 1, White);
+			DrawCircle(125, 155, 1, MakeColor(70, 120, 220));
+			DrawCircle(215, 45, 1, MakeColor(145, 90, 210));
+			DrawCircle(300, 160, 1, White);
+			DrawCircle(385, 65, 1, MakeColor(170, 180, 195));
+			DrawCircle(475, 175, 1, MakeColor(70, 120, 220));
+			DrawCircle(560, 100, 1, White);
+			DrawCircle(645, 175, 1, MakeColor(145, 90, 210));
+			DrawCircle(765, 45, 1, MakeColor(170, 180, 195));
+			DrawCircle(900, 90, 1, White);
+			DrawCircle(960, 220, 1, MakeColor(70, 120, 220));
+
+			DrawCircle(65, 230, 1, MakeColor(145, 90, 210));
+
+			DrawCircle(610, 250, 1, MakeColor(170, 180, 195));
+			DrawCircle(705, 310, 1, White);
+			DrawCircle(795, 230, 1, MakeColor(70, 120, 220));
+			DrawCircle(900, 270, 1, MakeColor(145, 90, 210));
+			DrawCircle(970, 350, 1, White);
+
+			DrawCircle(55, 390, 1, White);
+			DrawCircle(150, 455, 1, MakeColor(70, 120, 220));
+			DrawCircle(265, 440, 1, MakeColor(145, 90, 210));
+			DrawCircle(355, 390, 1, White);
+			DrawCircle(455, 480, 1, MakeColor(170, 180, 195));
+			DrawCircle(555, 420, 1, MakeColor(70, 120, 220));
+			DrawCircle(650, 490, 1, White);
+			DrawCircle(755, 420, 1, MakeColor(145, 90, 210));
+			DrawCircle(855, 470, 1, MakeColor(170, 180, 195));
+			DrawCircle(960, 430, 1, White);
+
+		
+			DrawCircle(65, 550, 1, MakeColor(70, 120, 220));
+			DrawCircle(155, 620, 1, White);
+
+			DrawCircle(765, 620, 1, White);
+			DrawCircle(865, 570, 1, MakeColor(170, 180, 195));
+			DrawCircle(970, 650, 1, MakeColor(70, 120, 220));
+
+	
+			DrawCircle(45, 760, 1, White);
+			DrawCircle(155, 850, 1, MakeColor(145, 90, 210));
+			DrawCircle(255, 730, 1, MakeColor(70, 120, 220));
+			DrawCircle(355, 840, 1, White);
+			DrawCircle(465, 760, 1, MakeColor(170, 180, 195));
+			DrawCircle(555, 830, 1, MakeColor(145, 90, 210));
+			DrawCircle(665, 750, 1, White);
+			DrawCircle(765, 850, 1, MakeColor(70, 120, 220));
+			DrawCircle(855, 780, 1, MakeColor(145, 90, 210));
+			DrawCircle(965, 850, 1, White);
+
+	
+			DrawCircle(65, 920, 1, MakeColor(170, 180, 195));
+			DrawCircle(250, 970, 1, White);
+			DrawCircle(350, 930, 1, MakeColor(70, 120, 220));
+			DrawCircle(470, 980, 1, MakeColor(145, 90, 210));
+			DrawCircle(560, 920, 1, White);
+			DrawCircle(665, 990, 1, MakeColor(170, 180, 195));
+			DrawCircle(780, 950, 1, MakeColor(70, 120, 220));
+			DrawCircle(870, 990, 1, White);
+			DrawCircle(960, 940, 1, MakeColor(145, 90, 210));
+			
+			DrawCircle(55, 85, 1, White);
+			DrawCircle(145, 75, 1, MakeColor(70, 120, 220));
+			DrawCircle(220, 145, 1, MakeColor(145, 90, 210));
+			DrawCircle(300, 75, 1, White);
+			DrawCircle(375, 105, 1, MakeColor(170, 180, 195));
+			DrawCircle(470, 35, 1, White);
+			DrawCircle(545, 165, 1, MakeColor(70, 120, 220));
+			DrawCircle(650, 100, 1, MakeColor(145, 90, 210));
+
+			DrawCircle(355, 245, 1, MakeColor(170, 180, 195));
+			DrawCircle(475, 255, 1, White);
+			DrawCircle(610, 190, 1, MakeColor(145, 90, 210));
+			DrawCircle(700, 250, 1, MakeColor(70, 120, 220));
+			DrawCircle(800, 190, 1, White);
+			DrawCircle(920, 225, 1, MakeColor(170, 180, 195));
+
+		
+			DrawCircle(65, 365, 1, White);
+			DrawCircle(165, 385, 1, MakeColor(70, 120, 220));
+			DrawCircle(275, 375, 1, MakeColor(145, 90, 210));
+			DrawCircle(365, 475, 1, White);
+			DrawCircle(475, 390, 1, MakeColor(170, 180, 195));
+			DrawCircle(565, 365, 1, MakeColor(70, 120, 220));
+			DrawCircle(625, 470, 1, White);
+			DrawCircle(770, 390, 1, MakeColor(145, 90, 210));
+			DrawCircle(875, 350, 1, MakeColor(170, 180, 195));
+			DrawCircle(965, 450, 1, White);
+
+
+			DrawCircle(75, 525, 1, MakeColor(70, 120, 220));
+			DrawCircle(175, 570, 1, White);
+			DrawCircle(275, 625, 1, MakeColor(145, 90, 210));
+			DrawCircle(365, 570, 1, MakeColor(170, 180, 195));
+			DrawCircle(475, 620, 1, White);
+	
+			DrawCircle(275, 850, 1, MakeColor(70, 120, 220));
+			DrawCircle(365, 790, 1, White);
+			DrawCircle(475, 850, 1, MakeColor(170, 180, 195));
+			DrawCircle(565, 790, 1, MakeColor(145, 90, 210));
+			DrawCircle(665, 850, 1, White);
+			DrawCircle(775, 790, 1, MakeColor(70, 120, 220));
+			DrawCircle(875, 850, 1, MakeColor(145, 90, 210));
+			DrawCircle(965, 790, 1, White);
+
+		
+			DrawCircle(75, 960, 1, MakeColor(70, 120, 220));
+			DrawCircle(175, 900, 1, White);
+			DrawCircle(275, 960, 1, MakeColor(145, 90, 210));
+			DrawCircle(365, 950, 1, MakeColor(170, 180, 195));
+			DrawCircle(475, 900, 1, White);
+			DrawCircle(565, 970, 1, MakeColor(70, 120, 220));
+			DrawCircle(665, 920, 1, MakeColor(145, 90, 210));
+			DrawCircle(775, 970, 1, White);
+			DrawCircle(875, 920, 1, MakeColor(170, 180, 195));
+		
+			DrawCircle(105, 145, 2, White);
+			DrawCircle(235, 175, 2, MakeColor(70, 120, 220));
+			DrawCircle(395, 85, 2, MakeColor(145, 90, 210));
+			DrawCircle(535, 205, 2, MakeColor(170, 180, 195));
+			DrawCircle(685, 55, 2, White);
+			
+			DrawCircle(695, 375, 2, White);
+			DrawCircle(835, 315, 2, MakeColor(170, 180, 195));
+			DrawCircle(965, 385, 2, MakeColor(70, 120, 220));
+
+			DrawCircle(95, 505, 2, White);
+			DrawCircle(265, 585, 2, MakeColor(145, 90, 210));
+			DrawCircle(415, 525, 2, MakeColor(170, 180, 195));
+			DrawCircle(565, 585, 2, White);
+			DrawCircle(735, 495, 2, MakeColor(70, 120, 220));
+			DrawCircle(895, 555, 2, MakeColor(145, 90, 210));
+
+			DrawCircle(105, 705, 2, MakeColor(70, 120, 220));
+			DrawCircle(245, 755, 2, White);
+			DrawCircle(415, 725, 2, MakeColor(145, 90, 210));
+			DrawCircle(565, 775, 2, MakeColor(170, 180, 195));
+			
+			DrawCircle(755, 925, 2, MakeColor(170, 180, 195));
+
+			DrawCircle(55, 115, 2, MakeColor(70, 120, 220));
+			DrawCircle(185, 65, 2, White);
+			DrawCircle(285, 145, 2, MakeColor(145, 90, 210));
+			DrawCircle(365, 215, 2, MakeColor(170, 180, 195));
+			DrawCircle(485, 85, 2, White);
+			DrawCircle(615, 155, 2, MakeColor(70, 120, 220));
+
+			DrawCircle(585, 245, 2, White);
+			DrawCircle(725, 335, 2, MakeColor(170, 180, 195));
+			DrawCircle(865, 285, 2, MakeColor(70, 120, 220));
+
+			DrawCircle(115, 445, 2, MakeColor(145, 90, 210));
+			DrawCircle(285, 475, 2, White);
+			DrawCircle(435, 425, 2, MakeColor(170, 180, 195));
+
+			DrawCircle(485, 675, 2, White);
+			DrawCircle(645, 655, 2, MakeColor(170, 180, 195));
+			DrawCircle(805, 615, 2, MakeColor(70, 120, 220));
+			DrawCircle(945, 685, 2, White);
+
+			DrawCircle(145, 785, 2, MakeColor(170, 180, 195));
+			DrawCircle(295, 835, 2, White);
+			DrawCircle(455, 795, 2, MakeColor(145, 90, 210));
+			DrawCircle(625, 845, 2, MakeColor(70, 120, 220));
+			DrawCircle(785, 815, 2, White);
+			DrawCircle(935, 855, 2, MakeColor(145, 90, 210));
+
+			DrawCircle(195, 955, 2, MakeColor(170, 180, 195));
+			DrawCircle(845, 965, 2, White);
 			//aggiunta della direzioen della navicella in base al mouse
 			aggiornaDirezioneNavicella();
 
